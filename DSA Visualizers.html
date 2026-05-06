@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Visualizer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e8f0;
+    --muted: #7a7a90;
+    --accent: #5b8af0;
+    --accent2: #a78bfa;
+    --green: #4ade80;
+    --red: #f87171;
+    --amber: #fbbf24;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Header */
+  header {
+    padding: 28px 40px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  header h1 {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  header h1 span { color: var(--accent); }
+  header p { font-size: 13px; color: var(--muted); }
+
+  /* Main layout */
+  main { padding: 24px 40px 40px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+  }
+  .tab {
+    padding: 7px 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .tab:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+  /* Section */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  select {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface2);
+    color: var(--text);
+    border: 0.5px solid var(--border2);
+    border-radius: 7px;
+    padding: 7px 12px;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border: 0.5px solid var(--border2);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); background: var(--surface2); }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #4a79df; border-color: #4a79df; }
+  .btn.active-wall { background: var(--amber); color: #0d0d0f; border-color: var(--amber); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  .speed-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 4px;
+  }
+  .speed-label { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  input[type="range"] {
+    width: 80px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Canvas */
+  canvas {
+    display: block;
+    width: 100%;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  /* Info bar */
+  .info-bar {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 18px;
+    padding-left: 2px;
+  }
+  .info-bar span { color: var(--accent); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Section divider */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>//</span> dsa-viz</h1>
+  <p>sorting · graph search · pathfinding</p>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('sort')">sorting</button>
+    <button class="tab" onclick="switchTab('graph')">bfs / dfs</button>
+    <button class="tab" onclick="switchTab('path')">a* pathfinding</button>
+  </div>
+
+  <!-- SORTING -->
+  <div id="sort" class="section active">
+    <div class="section-label">algorithm</div>
+    <div class="controls">
+      <select id="sortAlgo">
+        <option value="bubble">bubble sort</option>
+        <option value="merge">merge sort</option>
+        <option value="quick">quick sort</option>
+      </select>
+      <button class="btn primary" id="sortStart" onclick="startSort()">▶ run</button>
+      <button class="btn" onclick="resetSort()">↺ shuffle</button>
+      <div class="speed-group">
+        <span class="speed-label">speed</span>
+        <input type="range" id="sortSpeed" min="1" max="10" value="5" step="1">
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#5b8af0"></div>unsorted</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>comparing</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>sorted</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div>pivot</div>
+    </div>
+    <canvas id="sortCanvas" height="240"></canvas>
+    <div class="info-bar" id="sortInfo">press run to start</div>
+  </div>
+
+  <!-- GRAPH BFS/DFS -->
+  <div id="graph" class="section">
+    <div class="section-label">algorithm</div>
+    <div class="controls">
+      <select id="graphAlgo">
+        <option value="bfs">breadth-first search</option>
+        <option value="dfs">depth-first search</option>
+      </select>
+      <button class="btn primary" id="graphStart" onclick="startGraph()">▶ run</button>
+      <button class="btn" onclick="resetGraph()">↺ reset</button>
+      <div class="speed-group">
+        <span class="speed-label">speed</span>
+        <input type="range" id="graphSpeed" min="1" max="10" value="5" step="1">
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#2a2a34"></div>unvisited</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div>queue/stack</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5b8af0"></div>visiting</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>visited</div>
+    </div>
+    <canvas id="graphCanvas" height="280"></canvas>
+    <div class="info-bar" id="graphInfo">press run — starts at node <span>A</span></div>
+  </div>
+
+  <!-- A* PATHFINDING -->
+  <div id="path" class="section">
+    <div class="section-label">controls</div>
+    <div class="controls">
+      <button class="btn primary" onclick="startAstar()">▶ run a*</button>
+      <button class="btn" onclick="resetAstar()">↺ reset</button>
+      <button class="btn" onclick="toggleWall()" id="wallBtn">✏ draw walls</button>
+      <div class="speed-group">
+        <span class="speed-label">speed</span>
+        <input type="range" id="pathSpeed" min="1" max="10" value="6" step="1">
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>start</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>end</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5b8af0"></div>open set</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1e3a6e"></div>closed set</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div>final path</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3a3a46"></div>wall</div>
+    </div>
+    <canvas id="pathCanvas" height="300"></canvas>
+    <div class="info-bar" id="pathInfo">draw walls, then press run</div>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', ['sort','graph','path'][i] === name);
+  });
+  document.querySelectorAll('.section').forEach(s => {
+    s.classList.toggle('active', s.id === name);
+  });
+}
+
+/* ============================================================
+   SORTING
+   ============================================================ */
+let sortArr = [], sortSteps = [], sortIdx = 0, sortTimer = null;
+
+function genArr(n = 48) {
+  sortArr = Array.from({ length: n }, (_, i) => Math.round(12 + (i + 1) * (188 / n)));
+  for (let i = sortArr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [sortArr[i], sortArr[j]] = [sortArr[j], sortArr[i]];
+  }
+}
+
+function resetSort() {
+  clearTimeout(sortTimer);
+  genArr();
+  sortSteps = []; sortIdx = 0;
+  document.getElementById('sortStart').disabled = false;
+  document.getElementById('sortInfo').textContent = 'press run to start';
+  drawSort(sortArr, {}, new Set());
+}
+
+function drawSort(arr, highlights, sorted) {
+  const canvas = document.getElementById('sortCanvas');
+  const W = canvas.offsetWidth; canvas.width = W; const H = canvas.height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#16161a'; ctx.fillRect(0, 0, W, H);
+  const n = arr.length, bw = Math.floor((W - 20) / n) - 1, maxV = 200;
+  arr.forEach((v, i) => {
+    const x = 10 + i * (bw + 1);
+    const bh = Math.round((v / maxV) * (H - 24));
+    const y = H - bh - 6;
+    if (highlights[i] === 'compare') ctx.fillStyle = '#f87171';
+    else if (highlights[i] === 'pivot') ctx.fillStyle = '#fbbf24';
+    else if (sorted.has(i)) ctx.fillStyle = '#4ade80';
+    else ctx.fillStyle = '#5b8af0';
+    ctx.beginPath();
+    ctx.roundRect(x, y, bw, bh, 2);
+    ctx.fill();
+  });
+}
+
+function bubbleSteps(a) {
+  const arr = [...a], steps = [], n = arr.length, sorted = new Set();
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - i - 1; j++) {
+      steps.push({ arr: [...arr], hl: { [j]: 'compare', [j+1]: 'compare' }, sorted: new Set(sorted) });
+      if (arr[j] > arr[j + 1]) {
+        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+        steps.push({ arr: [...arr], hl: { [j]: 'compare', [j+1]: 'compare' }, sorted: new Set(sorted) });
+      }
+    }
+    sorted.add(n - 1 - i);
+  }
+  sorted.add(0);
+  steps.push({ arr: [...arr], hl: {}, sorted: new Set(Array.from({length:n},(_,i)=>i)) });
+  return steps;
+}
+
+function quickSteps(a) {
+  const arr = [...a], steps = [];
+  function qs(lo, hi, sorted) {
+    if (lo >= hi) { sorted.add(lo); return; }
+    let pivot = arr[hi], i = lo - 1;
+    steps.push({ arr: [...arr], hl: { [hi]: 'pivot' }, sorted: new Set(sorted) });
+    for (let j = lo; j < hi; j++) {
+      steps.push({ arr: [...arr], hl: { [j]: 'compare', [hi]: 'pivot' }, sorted: new Set(sorted) });
+      if (arr[j] <= pivot) {
+        i++;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        steps.push({ arr: [...arr], hl: { [i]: 'compare', [j]: 'compare', [hi]: 'pivot' }, sorted: new Set(sorted) });
+      }
+    }
+    [arr[i + 1], arr[hi]] = [arr[hi], arr[i + 1]];
+    sorted.add(i + 1);
+    steps.push({ arr: [...arr], hl: { [i+1]: 'pivot' }, sorted: new Set(sorted) });
+    qs(lo, i, sorted); qs(i + 2, hi, sorted);
+  }
+  qs(0, arr.length - 1, new Set());
+  steps.push({ arr: [...arr], hl: {}, sorted: new Set(Array.from({length:arr.length},(_,i)=>i)) });
+  return steps;
+}
+
+function mergeSteps(a) {
+  const arr = [...a], steps = [];
+  function ms(lo, hi) {
+    if (lo >= hi) return;
+    const mid = Math.floor((lo + hi) / 2);
+    ms(lo, mid); ms(mid + 1, hi);
+    const L = arr.slice(lo, mid + 1), R = arr.slice(mid + 1, hi + 1);
+    let i = 0, j = 0, k = lo;
+    while (i < L.length && j < R.length) {
+      steps.push({ arr: [...arr], hl: { [lo+i]: 'compare', [mid+1+j]: 'compare' }, sorted: new Set() });
+      if (L[i] <= R[j]) arr[k++] = L[i++]; else arr[k++] = R[j++];
+      steps.push({ arr: [...arr], hl: { [k-1]: 'pivot' }, sorted: new Set() });
+    }
+    while (i < L.length) { arr[k++] = L[i++]; steps.push({ arr: [...arr], hl: { [k-1]: 'pivot' }, sorted: new Set() }); }
+    while (j < R.length) { arr[k++] = R[j++]; steps.push({ arr: [...arr], hl: { [k-1]: 'pivot' }, sorted: new Set() }); }
+  }
+  ms(0, arr.length - 1);
+  steps.push({ arr: [...arr], hl: {}, sorted: new Set(Array.from({length:arr.length},(_,i)=>i)) });
+  return steps;
+}
+
+function startSort() {
+  const algo = document.getElementById('sortAlgo').value;
+  if (algo === 'bubble') sortSteps = bubbleSteps(sortArr);
+  else if (algo === 'quick') sortSteps = quickSteps(sortArr);
+  else sortSteps = mergeSteps(sortArr);
+  sortIdx = 0;
+  document.getElementById('sortStart').disabled = true;
+  animateSort();
+}
+
+function animateSort() {
+  if (sortIdx >= sortSteps.length) {
+    document.getElementById('sortInfo').textContent = `done — ${sortSteps.length} steps`;
+    return;
+  }
+  const s = sortSteps[sortIdx++];
+  drawSort(s.arr, s.hl, s.sorted);
+  document.getElementById('sortInfo').textContent = `step ${sortIdx} / ${sortSteps.length}`;
+  const spd = document.getElementById('sortSpeed').value;
+  sortTimer = setTimeout(animateSort, Math.round(320 / spd));
+}
+
+genArr();
+window.addEventListener('load', () => drawSort(sortArr, {}, new Set()));
+
+/* ============================================================
+   GRAPH BFS / DFS
+   ============================================================ */
+const gNodes = {
+  A: { x: 0.12, y: 0.22, neighbors: ['B', 'C'] },
+  B: { x: 0.32, y: 0.10, neighbors: ['A', 'D', 'E'] },
+  C: { x: 0.32, y: 0.48, neighbors: ['A', 'E', 'F'] },
+  D: { x: 0.54, y: 0.08, neighbors: ['B', 'G'] },
+  E: { x: 0.55, y: 0.37, neighbors: ['B', 'C', 'G', 'H'] },
+  F: { x: 0.54, y: 0.70, neighbors: ['C', 'H'] },
+  G: { x: 0.78, y: 0.18, neighbors: ['D', 'E', 'I'] },
+  H: { x: 0.78, y: 0.57, neighbors: ['E', 'F', 'I'] },
+  I: { x: 0.90, y: 0.86, neighbors: ['G', 'H'] },
+};
+let gSteps = [], gIdx = 0, gTimer2 = null;
+
+function gPos(k, W, H) {
+  return { x: gNodes[k].x * W, y: gNodes[k].y * H + 14 };
+}
+
+function drawGraph(states) {
+  const canvas = document.getElementById('graphCanvas');
+  const W = canvas.offsetWidth; canvas.width = W; const H = canvas.height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#16161a'; ctx.fillRect(0, 0, W, H);
+  const nodeC = { unvisited: '#2a2a34', frontier: '#b45309', visiting: '#1e40af', visited: '#166534' };
+  const nodeStroke = { unvisited: '#3a3a50', frontier: '#fbbf24', visiting: '#5b8af0', visited: '#4ade80' };
+  Object.entries(gNodes).forEach(([k, n]) => {
+    n.neighbors.forEach(nb => {
+      const a = gPos(k, W, H), b = gPos(nb, W, H);
+      ctx.strokeStyle = '#2a2a3a'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    });
+  });
+  Object.keys(gNodes).forEach(k => {
+    const p = gPos(k, W, H), st = states[k] || 'unvisited';
+    ctx.fillStyle = nodeC[st]; ctx.strokeStyle = nodeStroke[st]; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = nodeStroke[st];
+    ctx.font = '600 13px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(k, p.x, p.y);
+  });
+}
+
+function bfsSteps() {
+  const steps = [], visited = new Set(), queue = ['A'], states = {};
+  Object.keys(gNodes).forEach(k => states[k] = 'unvisited');
+  states['A'] = 'frontier';
+  steps.push({ ...states, _info: 'BFS — enqueue A' });
+  while (queue.length) {
+    const node = queue.shift();
+    states[node] = 'visiting';
+    steps.push({ ...states, _info: `visiting ${node}` });
+    visited.add(node);
+    gNodes[node].neighbors.forEach(nb => {
+      if (!visited.has(nb) && !queue.includes(nb)) {
+        queue.push(nb); states[nb] = 'frontier';
+        steps.push({ ...states, _info: `enqueue ${nb} (from ${node})` });
+      }
+    });
+    states[node] = 'visited';
+    steps.push({ ...states, _info: `marked ${node} visited` });
+  }
+  return steps;
+}
+
+function dfsSteps() {
+  const steps = [], visited = new Set(), stack = ['A'], states = {};
+  Object.keys(gNodes).forEach(k => states[k] = 'unvisited');
+  states['A'] = 'frontier';
+  steps.push({ ...states, _info: 'DFS — push A onto stack' });
+  while (stack.length) {
+    const node = stack.pop();
+    if (visited.has(node)) continue;
+    states[node] = 'visiting';
+    steps.push({ ...states, _info: `visiting ${node}` });
+    visited.add(node);
+    [...gNodes[node].neighbors].reverse().forEach(nb => {
+      if (!visited.has(nb)) {
+        stack.push(nb); states[nb] = 'frontier';
+        steps.push({ ...states, _info: `push ${nb} onto stack` });
+      }
+    });
+    states[node] = 'visited';
+    steps.push({ ...states, _info: `marked ${node} visited` });
+  }
+  return steps;
+}
+
+function resetGraph() {
+  clearTimeout(gTimer2); gSteps = []; gIdx = 0;
+  document.getElementById('graphStart').disabled = false;
+  document.getElementById('graphInfo').innerHTML = 'press run — starts at node <span>A</span>';
+  const st = {}; Object.keys(gNodes).forEach(k => st[k] = 'unvisited');
+  setTimeout(() => drawGraph(st), 20);
+}
+
+function startGraph() {
+  const algo = document.getElementById('graphAlgo').value;
+  gSteps = algo === 'bfs' ? bfsSteps() : dfsSteps();
+  gIdx = 0;
+  document.getElementById('graphStart').disabled = true;
+  animateGraph();
+}
+
+function animateGraph() {
+  if (gIdx >= gSteps.length) {
+    document.getElementById('graphInfo').textContent = 'done — all nodes visited';
+    return;
+  }
+  const s = gSteps[gIdx++];
+  const info = s._info, st = {};
+  Object.keys(gNodes).forEach(k => st[k] = s[k]);
+  drawGraph(st);
+  document.getElementById('graphInfo').textContent = info;
+  const spd = document.getElementById('graphSpeed').value;
+  gTimer2 = setTimeout(animateGraph, Math.round(380 / spd));
+}
+
+setTimeout(() => { const st = {}; Object.keys(gNodes).forEach(k => st[k] = 'unvisited'); drawGraph(st); }, 80);
+
+/* ============================================================
+   A* PATHFINDING
+   ============================================================ */
+const COLS = 26, ROWS = 15;
+let grid = [], drawingWalls = false, aSteps = [], aIdx = 0, aTimer = null;
+
+function initGrid() {
+  grid = Array.from({ length: ROWS }, () =>
+    Array.from({ length: COLS }, () => ({ wall: false }))
+  );
+}
+
+function resetAstar() {
+  clearTimeout(aTimer); aSteps = []; aIdx = 0; drawingWalls = false;
+  document.getElementById('wallBtn').textContent = '✏ draw walls';
+  document.getElementById('wallBtn').className = 'btn';
+  initGrid();
+  document.getElementById('pathInfo').textContent = 'draw walls, then press run';
+  drawAstar(null);
+}
+
+function toggleWall() {
+  drawingWalls = !drawingWalls;
+  const btn = document.getElementById('wallBtn');
+  btn.textContent = drawingWalls ? '✏ stop drawing' : '✏ draw walls';
+  btn.className = drawingWalls ? 'btn active-wall' : 'btn';
+}
+
+function heuristic(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); }
+
+function astarSteps(g) {
+  const start = [0, 0], end = [ROWS - 1, COLS - 1];
+  const open = new Set([`${start[0]},${start[1]}`]);
+  const gScore = { [`${start[0]},${start[1]}`]: 0 };
+  const fScore = { [`${start[0]},${start[1]}`]: heuristic(start, end) };
+  const cameFrom = {}, closed = new Set(), steps = [];
+
+  function snapshot(info) {
+    const s = Array.from({ length: ROWS }, (_, r) =>
+      Array.from({ length: COLS }, (_, c) => {
+        const k = `${r},${c}`;
+        if (g[r][c].wall) return 'wall';
+        if (r === 0 && c === 0) return 'start';
+        if (r === ROWS - 1 && c === COLS - 1) return 'end';
+        if (open.has(k)) return 'open';
+        if (closed.has(k)) return 'closed';
+        return 'empty';
+      })
+    );
+    return { grid: s, info };
+  }
+
+  while (open.size) {
+    let cur = null, best = Infinity;
+    open.forEach(k => { const f = fScore[k] ?? Infinity; if (f < best) { best = f; cur = k; } });
+    if (!cur) break;
+    const [cr, cc] = cur.split(',').map(Number);
+    if (cr === ROWS - 1 && cc === COLS - 1) {
+      let node = cur; const pathKeys = new Set();
+      while (cameFrom[node]) { pathKeys.add(node); node = cameFrom[node]; }
+      const fin = snapshot('path found!');
+      pathKeys.forEach(k => {
+        const [r, c] = k.split(',').map(Number);
+        if (fin.grid[r][c] !== 'start' && fin.grid[r][c] !== 'end') fin.grid[r][c] = 'path';
+      });
+      fin.info = `path found — length ${pathKeys.size + 1}`;
+      steps.push(fin);
+      return steps;
+    }
+    open.delete(cur); closed.add(cur);
+    steps.push(snapshot(`exploring (${cr},${cc}) — open: ${open.size}`));
+    [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
+      const nr = cr + dr, nc = cc + dc;
+      if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) return;
+      if (g[nr][nc].wall) return;
+      const nk = `${nr},${nc}`;
+      if (closed.has(nk)) return;
+      const ng = (gScore[cur] ?? 0) + 1;
+      if (ng < (gScore[nk] ?? Infinity)) {
+        cameFrom[nk] = cur; gScore[nk] = ng; fScore[nk] = ng + heuristic([nr, nc], end);
+        open.add(nk);
+      }
+    });
+  }
+  steps.push(snapshot('no path found'));
+  return steps;
+}
+
+function drawAstar(displayGrid) {
+  const canvas = document.getElementById('pathCanvas');
+  const W = canvas.offsetWidth; canvas.width = W; const H = canvas.height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#16161a'; ctx.fillRect(0, 0, W, H);
+  const cw = Math.floor((W - 8) / COLS), ch = Math.floor((H - 8) / ROWS);
+  const colors = { empty: '#1e1e24', wall: '#3a3a46', open: '#1e3a6e', closed: '#1a1a2e', path: '#854d0e', start: '#14532d', end: '#7f1d1d' };
+  const strokes = { empty: '#2a2a34', wall: '#4a4a58', open: '#5b8af0', closed: '#2563eb', path: '#fbbf24', start: '#4ade80', end: '#f87171' };
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const cell = displayGrid ? displayGrid[r][c] : (grid[r][c].wall ? 'wall' : 'empty');
+      const isStart = r === 0 && c === 0, isEnd = r === ROWS - 1 && c === COLS - 1;
+      const st = isStart ? 'start' : isEnd ? 'end' : cell;
+      const x = 4 + c * cw + 0.5, y = 4 + r * ch + 0.5;
+      ctx.fillStyle = colors[st] || colors.empty;
+      ctx.strokeStyle = strokes[st] || strokes.empty;
+      ctx.lineWidth = st === 'empty' ? 0.3 : 1;
+      ctx.beginPath(); ctx.roundRect(x, y, cw - 1, ch - 1, 2); ctx.fill();
+      if (st !== 'empty') ctx.stroke();
+    }
+  }
+}
+
+let isMouseDown2 = false;
+document.getElementById('pathCanvas').addEventListener('mousedown', e => { if (!drawingWalls) return; isMouseDown2 = true; paintCell(e); });
+document.getElementById('pathCanvas').addEventListener('mousemove', e => { if (!drawingWalls || !isMouseDown2) return; paintCell(e); });
+document.addEventListener('mouseup', () => isMouseDown2 = false);
+
+function paintCell(e) {
+  const canvas = document.getElementById('pathCanvas');
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width, scaleY = canvas.height / rect.height;
+  const mx = (e.clientX - rect.left) * scaleX, my = (e.clientY - rect.top) * scaleY;
+  const cw = Math.floor((canvas.width - 8) / COLS), ch = Math.floor((canvas.height - 8) / ROWS);
+  const c = Math.floor((mx - 4) / cw), r = Math.floor((my - 4) / ch);
+  if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+  if ((r === 0 && c === 0) || (r === ROWS - 1 && c === COLS - 1)) return;
+  grid[r][c].wall = !grid[r][c].wall;
+  drawAstar(null);
+}
+
+function startAstar() {
+  clearTimeout(aTimer);
+  aSteps = astarSteps(grid); aIdx = 0;
+  animateAstar();
+}
+
+function animateAstar() {
+  if (aIdx >= aSteps.length) return;
+  const s = aSteps[aIdx++];
+  drawAstar(s.grid);
+  document.getElementById('pathInfo').textContent = s.info;
+  const spd = document.getElementById('pathSpeed').value;
+  aTimer = setTimeout(animateAstar, Math.round(100 / spd));
+}
+
+initGrid();
+setTimeout(() => drawAstar(null), 150);
+
+// Redraw on resize
+window.addEventListener('resize', () => {
+  drawSort(sortArr, {}, new Set());
+  const st = {}; Object.keys(gNodes).forEach(k => st[k] = 'unvisited'); drawGraph(st);
+  drawAstar(null);
+});
+</script>
+</body>
+</html>

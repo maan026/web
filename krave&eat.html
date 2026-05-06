@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krave & Eat — Artisan Bakery, Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KRAVE & EAT — COMPLETE WEBSITE
+   Aesthetic: Dark luxury editorial with warm gold/caramel accents
+   ============================================================ */
+:root {
+  --ink:      #0e0b09;
+  --ink2:     #1a1410;
+  --ink3:     #252018;
+  --gold:     #c9973a;
+  --gold2:    #e8b86d;
+  --gold3:    #f5d89a;
+  --cream:    #f7f0e6;
+  --cream2:   #ede5d8;
+  --rust:     #a63d2f;
+  --text:     #f0e8dc;
+  --muted:    rgba(240,232,220,0.5);
+  --border:   rgba(201,151,58,0.15);
+  --border2:  rgba(201,151,58,0.3);
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --body:     'Outfit', sans-serif;
+  --ease:     cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease2:    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s var(--ease), opacity 0.2s;
+  mix-blend-mode: normal;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,151,58,0.5);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.4s var(--ease), width 0.3s, height 0.3s, opacity 0.2s;
+}
+body:hover #cursor { opacity: 1; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 0 56px;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(14,11,9,0);
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(14,11,9,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+.nav-logo em { color: var(--gold); font-style: italic; }
+.nav-links { display: flex; align-items: center; gap: 40px; }
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: none;
+}
+.nav-links a:hover { color: var(--gold2); }
+.nav-cart {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 100px;
+  padding: 10px 22px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: none;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.nav-cart:hover { background: var(--gold2); transform: scale(1.03); }
+.nav-cart-count {
+  background: var(--ink);
+  color: var(--gold);
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 56px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(201,151,58,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 70%, rgba(166,61,47,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #0e0b09 0%, #1a1208 50%, #0e0b09 100%);
+}
+.hero-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hero-ornament {
+  position: absolute;
+  top: 50%; right: 56px;
+  transform: translateY(-50%);
+  width: 420px; height: 420px;
+  opacity: 0.06;
+  animation: spin 60s linear infinite;
+}
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 32px;
+  width: fit-content;
+  animation: fadeUp 0.8s var(--ease2) both;
+}
+.hero-badge::before { content:'✦'; font-size: 10px; }
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(64px, 8vw, 120px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  color: var(--text);
+  max-width: 780px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s 0.1s var(--ease2) both;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-title strong { font-weight: 700; display: block; }
+.hero-sub {
+  font-size: 16px; font-weight: 300;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s 0.2s var(--ease2) both;
+}
+.hero-actions {
+  display: flex; align-items: center; gap: 20px;
+  animation: fadeUp 0.8s 0.3s var(--ease2) both;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 100px;
+  padding: 16px 36px;
+  font-family: var(--body);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.3s var(--ease);
+}
+.btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid var(--border2);
+  color: var(--text);
+  background: transparent;
+  border-radius: 100px;
+  padding: 16px 36px;
+  font-family: var(--body);
+  font-size: 14px; font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s, transform 0.3s var(--ease);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 80px; right: 56px;
+  writing-mode: vertical-rl;
+  font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 12px;
+  animation: fadeUp 0.8s 0.5s var(--ease2) both;
+}
+.hero-scroll::after {
+  content: '';
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100%{opacity:0.3} 50%{opacity:1} }
+.hero-stats {
+  position: absolute; top: 50%; right: 56px;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 32px;
+  animation: fadeUp 0.8s 0.4s var(--ease2) both;
+}
+.hero-stat { text-align: right; }
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 42px; font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── MARQUEE ── */
+.marquee-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  overflow: hidden;
+  background: var(--ink2);
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: marqueeAnim 35s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 32px;
+  font-family: var(--serif);
+  font-size: 20px; font-style: italic;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.marquee-item span { color: var(--gold); font-style: normal; font-size: 12px; }
+@keyframes marqueeAnim { to { transform: translateX(-50%); } }
+
+/* ── SECTIONS ── */
+.section { padding: 120px 56px; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.section-heading {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+}
+.section-heading em { font-style: italic; color: var(--gold2); }
+
+/* ── MENU ── */
+.menu-section { background: var(--ink2); }
+.menu-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-pill {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-family: var(--body);
+  font-size: 13px; font-weight: 500;
+  cursor: none;
+  transition: all 0.2s;
+}
+.filter-pill:hover { border-color: var(--gold); color: var(--gold); }
+.filter-pill.active { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2px;
+}
+.menu-card {
+  background: var(--ink3);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s var(--ease);
+  animation: fadeUp 0.5s var(--ease2) both;
+  cursor: none;
+}
+.menu-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,151,58,0.04), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.menu-card:hover { background: #201a10; }
+.menu-card:hover::before { opacity: 1; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.card-emoji { font-size: 48px; line-height: 1; }
+.card-badge-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.card-tag {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold);
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+}
+.card-name {
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.card-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-price {
+  font-family: var(--serif);
+  font-size: 26px; font-weight: 600;
+  color: var(--gold2);
+}
+.card-price small { font-family: var(--body); font-size: 12px; color: var(--muted); }
+.add-to-cart {
+  width: 44px; height: 44px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none; border-radius: 50%;
+  font-size: 22px; font-weight: 300;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+    position: relative;
+  z-index: 2;
+  transition: background 0.2s, transform 0.3s var(--ease2);
+}
+.add-to-cart:hover { background: var(--gold2); transform: rotate(90deg) scale(1.1); }
+.add-to-cart.added { transform: rotate(0deg) scale(1.2); background: #4ade80; }
+.card-line {
+  position: absolute; bottom: 0; left: 32px; right: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+
+/* ── ABOUT ── */
+.about-section { background: var(--ink); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 64px;
+}
+.about-text p { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.9; margin-bottom: 20px; }
+.about-pillars { margin-top: 48px; display: flex; flex-direction: column; gap: 0; }
+.pillar {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.pillar:last-child { border-bottom: 1px solid var(--border); }
+.pillar-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.pillar-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.pillar-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+.about-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.about-card {
+  background: var(--ink3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+.about-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+.about-card:nth-child(2) { margin-top: 24px; }
+.about-card:nth-child(4) { margin-top: 24px; }
+.about-card-icon { font-size: 40px; margin-bottom: 12px; }
+.about-card-num {
+  font-family: var(--serif);
+  font-size: 36px; font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.about-card-label { font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+/* ── TESTIMONIALS ── */
+.reviews-section { background: var(--ink2); padding: 100px 56px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; }
+.review-card {
+  background: var(--ink3);
+  padding: 36px 32px;
+  transition: background 0.3s;
+}
+.review-card:hover { background: #201a10; }
+.review-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+.review-text {
+  font-family: var(--serif);
+  font-size: 17px; font-style: italic;
+  color: var(--text); line-height: 1.7;
+  margin-bottom: 24px;
+}
+.review-author { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold2); }
+.review-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--ink); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 64px; }
+.contact-info { }
+.contact-info p { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.9; margin-bottom: 40px; }
+.contact-details { display: flex; flex-direction: column; gap: 0; }
+.contact-row {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.contact-row:last-child { border-bottom: 1px solid var(--border); }
+.contact-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.contact-row-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+.contact-row-val { font-size: 14px; color: var(--text); font-weight: 400; }
+.contact-form-wrap { }
+.form-field { margin-bottom: 20px; }
+.form-field label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  background: var(--ink3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  cursor: none;
+}
+.form-field input:focus,
+.form-field textarea:focus { border-color: var(--gold); }
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: rgba(240,232,220,0.25); }
+.form-field textarea { resize: vertical; min-height: 120px; }
+.form-field select option { background: var(--ink2); }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-success {
+  display: none;
+  background: rgba(74,222,128,0.08);
+  border: 1px solid rgba(74,222,128,0.3);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #4ade80;
+  margin-top: 16px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #080604;
+  border-top: 1px solid var(--border);
+  padding: 64px 56px 40px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 56px;
+}
+.footer-brand-name {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.footer-brand-name em { color: var(--gold); font-style: italic; }
+.footer-tagline { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; max-width: 240px; margin-bottom: 28px; }
+.footer-social { display: flex; gap: 12px; }
+.footer-social a {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; text-decoration: none;
+  color: var(--muted); transition: all 0.2s; cursor: none;
+}
+.footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-bottom: 20px; }
+.footer-links { display: flex; flex-direction: column; gap: 12px; }
+.footer-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: none; }
+.footer-links a:hover { color: var(--gold2); }
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 12px; color: rgba(240,232,220,0.25); }
+
+/* ── CART DRAWER ── */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 600;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(480px, 100vw);
+  background: var(--ink2);
+  border-left: 1px solid var(--border);
+  z-index: 700;
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease2);
+  display: flex; flex-direction: column;
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-head {
+  padding: 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-head h2 {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 600;
+  color: var(--text);
+}
+.cart-head-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cart-close-btn {
+  width: 40px; height: 40px;
+  background: var(--ink3);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: all 0.2s;
+}
+.cart-close-btn:hover { border-color: var(--gold); color: var(--gold); }
+.cart-body { flex: 1; overflow-y: auto; padding: 24px 32px; }
+.cart-empty-state {
+  text-align: center;
+  padding: 60px 0;
+}
+.cart-empty-state p:first-child { font-size: 48px; margin-bottom: 16px; }
+.cart-empty-state p:last-child { font-size: 14px; color: var(--muted); }
+.cart-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.3s var(--ease2) both;
+}
+.cart-item-emoji {
+  width: 56px; height: 56px;
+  background: var(--ink3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; flex-shrink: 0;
+}
+.cart-item-info { flex: 1; }
+.cart-item-name { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.cart-item-unit { font-size: 12px; color: var(--muted); }
+.cart-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.cart-item-price { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--gold2); }
+.qty-ctrl { display: flex; align-items: center; gap: 12px; }
+.qty-btn {
+  width: 28px; height: 28px;
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: 50%; color: var(--text);
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: all 0.2s;
+}
+.qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+.qty-num { font-size: 14px; font-weight: 600; color: var(--text); min-width: 20px; text-align: center; }
+.cart-foot {
+  padding: 24px 32px;
+  border-top: 1px solid var(--border);
+  background: var(--ink3);
+}
+.cart-total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px;
+}
+.cart-total-label { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.cart-total-price { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--gold2); }
+.checkout-btn {
+  width: 100%;
+  background: var(--gold);
+  color: var(--ink);
+  border: none; border-radius: 100px;
+  padding: 16px 32px;
+  font-family: var(--body);
+  font-size: 15px; font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: none;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.checkout-btn:hover { background: var(--gold2); transform: scale(1.02); }
+
+/* ── ADMIN PANEL ── */
+.admin-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(8px);
+  z-index: 800;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.admin-overlay.open { display: flex; }
+.admin-panel {
+  background: var(--ink2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: min(900px, 95vw);
+  max-height: 90vh;
+  display: flex;
+  overflow: hidden;
+}
+.admin-login {
+  width: 100%;
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.admin-login-icon { font-size: 48px; margin-bottom: 24px; }
+.admin-login h2 { font-family: var(--serif); font-size: 32px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.admin-login p { font-size: 14px; color: var(--muted); margin-bottom: 36px; }
+.admin-login-form { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 12px; }
+.admin-input {
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 18px;
+  font-family: var(--body); font-size: 14px;
+  color: var(--text); outline: none;
+  transition: border-color 0.2s; cursor: none; width: 100%;
+}
+.admin-input:focus { border-color: var(--gold); }
+.admin-input::placeholder { color: rgba(240,232,220,0.25); }
+.admin-err { font-size: 12px; color: #f87171; display: none; margin-top: 4px; }
+.admin-app { display: none; width: 100%; }
+.admin-sidebar {
+  width: 200px; flex-shrink: 0;
+  background: var(--ink3);
+  border-right: 1px solid var(--border);
+  padding: 32px 0;
+  display: flex; flex-direction: column;
+}
+.admin-logo {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--serif);
+  font-size: 18px; font-weight: 600;
+  color: var(--text);
+}
+.admin-logo em { color: var(--gold); }
+.admin-nav { padding: 16px 0; flex: 1; }
+.admin-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 24px;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted);
+  cursor: none;
+  transition: all 0.2s;
+  border: none; background: none;
+  width: 100%; text-align: left;
+}
+.admin-nav-item:hover { color: var(--text); background: rgba(201,151,58,0.05); }
+.admin-nav-item.active { color: var(--gold); background: rgba(201,151,58,0.1); border-right: 2px solid var(--gold); }
+.admin-nav-icon { font-size: 16px; width: 20px; }
+.admin-logout {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+.admin-logout-btn {
+  width: 100%; padding: 10px;
+  background: none; border: 1px solid var(--border);
+  border-radius: 8px; color: var(--muted);
+  font-family: var(--body); font-size: 12px;
+  cursor: none; transition: all 0.2s;
+}
+.admin-logout-btn:hover { border-color: #f87171; color: #f87171; }
+.admin-main { flex: 1; overflow-y: auto; }
+.admin-page { display: none; padding: 32px; }
+.admin-page.active { display: block; }
+.admin-page-title { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.admin-page-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.admin-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.admin-stat-card {
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+}
+.admin-stat-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.admin-stat-val { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--text); }
+.admin-stat-sub { font-size: 11px; color: var(--gold); margin-top: 4px; }
+.orders-tbl { width: 100%; border-collapse: collapse; }
+.orders-tbl th { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+.orders-tbl td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+.orders-tbl tr:hover td { background: rgba(201,151,58,0.03); }
+.status-chip {
+  display: inline-block; padding: 4px 12px;
+  border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+}
+.s-pending  { background: rgba(251,191,36,0.12); color: #fbbf24; }
+.s-confirmed{ background: rgba(74,222,128,0.1);  color: #4ade80; }
+.s-ready    { background: rgba(201,151,58,0.12); color: var(--gold2); }
+.s-delivered{ background: rgba(255,255,255,0.05); color: var(--muted); }
+.status-sel {
+  background: var(--ink3); border: 1px solid var(--border);
+  color: var(--text); border-radius: 6px; padding: 4px 8px;
+  font-size: 12px; cursor: none; outline: none;
+}
+.menu-mgr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mgr-card {
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.mgr-emoji { font-size: 28px; }
+.mgr-info { flex: 1; }
+.mgr-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.mgr-price { font-size: 12px; color: var(--gold); margin-top: 2px; }
+.toggle-sw {
+  width: 44px; height: 24px; border-radius: 100px;
+  background: #4ade80; border: none; cursor: none;
+  position: relative; transition: background 0.2s; flex-shrink: 0;
+}
+.toggle-sw.off { background: rgba(255,255,255,0.1); }
+.toggle-sw::after {
+  content:''; position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: white; transition: left 0.2s;
+}
+.toggle-sw.off::after { left: calc(100% - 21px); }
+.admin-close {
+  position: absolute; top: 24px; right: 24px;
+  width: 36px; height: 36px;
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: 50%; color: var(--muted); font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none; transition: all 0.2s;
+}
+.admin-close:hover { border-color: var(--gold); color: var(--gold); }
+.menu-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,151,58,0.04), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none; /* ✅ FIX */
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 36px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink3);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 14px 28px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text);
+  z-index: 900;
+  opacity: 0; pointer-events: none;
+  transition: all 0.35s var(--ease2);
+  white-space: nowrap;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast-gold { color: var(--gold2); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeUp 0.6s var(--ease2) both; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s var(--ease2), transform 0.7s var(--ease2); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .hero { padding: 0 24px 64px; }
+  .hero-stats { display: none; }
+  .hero-scroll { display: none; }
+  .section { padding: 80px 24px; }
+  .menu-section { padding: 80px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .admin-stats-row { grid-template-columns: 1fr 1fr; }
+  .menu-mgr-grid { grid-template-columns: 1fr; }
+  .admin-panel { flex-direction: column; max-height: 95vh; }
+  .admin-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .admin-nav { display: flex; padding: 0 16px; overflow-x: auto; }
+  .admin-nav-item { white-space: nowrap; border-right: none !important; }
+}
+@media (max-width: 640px) {
+  .hero-title { font-size: 52px; }
+  .nav-links a { display: none; }
+  .footer-top { grid-template-columns: 1fr; }
+  .admin-stats-row { grid-template-columns: 1fr 1fr; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .reviews-section { padding: 80px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Krave <em>&</em> Eat</a>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#about">Story</a>
+    <a href="#contact">Order</a>
+    <a href="#" onclick="openAdmin(); return false;" style="color:var(--gold)">Admin</a>
+  </div>
+  <button class="nav-cart" onclick="toggleCart()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    Basket
+    <div class="nav-cart-count" id="cartCount">0</div>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <svg class="hero-ornament" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="#c9973a" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="160" stroke="#c9973a" stroke-width="0.5" stroke-dasharray="4 8"/>
+    <circle cx="200" cy="200" r="130" stroke="#c9973a" stroke-width="0.5"/>
+    <path d="M200 10 L200 390 M10 200 L390 200" stroke="#c9973a" stroke-width="0.3"/>
+    <path d="M200 10 L390 200 L200 390 L10 200 Z" stroke="#c9973a" stroke-width="0.3"/>
+    <circle cx="200" cy="200" r="8" stroke="#c9973a" stroke-width="1" fill="none"/>
+    <text x="200" y="55" fill="#c9973a" font-size="9" text-anchor="middle" font-family="serif" letter-spacing="4">KRAVE &amp; EAT</text>
+    <text x="200" y="358" fill="#c9973a" font-size="9" text-anchor="middle" font-family="serif" letter-spacing="4">LAHORE · 2019</text>
+  </svg>
+  <p class="hero-badge">Artisan Bakery · Lahore, Pakistan</p>
+  <h1 class="hero-title">
+    Where every<br><em>craving</em><br><strong>finds its match</strong>
+  </h1>
+  <p class="hero-sub">Handcrafted cakes, pastries & breads baked fresh daily — made with real ingredients and real love.</p>
+  <div class="hero-actions">
+    <a href="#menu" class="btn-gold">Explore Menu</a>
+    <a href="#contact" class="btn-outline">Place Custom Order</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">5K+</div>
+      <div class="hero-stat-label">Happy Customers</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">40+</div>
+      <div class="hero-stat-label">Menu Items</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">4.9★</div>
+      <div class="hero-stat-label">Avg Rating</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Custom Cakes <span>✦</span></div>
+    <div class="marquee-item">Butter Croissants <span>✦</span></div>
+    <div class="marquee-item">Birthday Cakes <span>✦</span></div>
+    <div class="marquee-item">French Macarons <span>✦</span></div>
+    <div class="marquee-item">Cinnamon Rolls <span>✦</span></div>
+    <div class="marquee-item">Long-Fermented Sourdough <span>✦</span></div>
+    <div class="marquee-item">New York Cheesecake <span>✦</span></div>
+    <div class="marquee-item">Fudge Brownies <span>✦</span></div>
+    <div class="marquee-item">Custom Cakes <span>✦</span></div>
+    <div class="marquee-item">Butter Croissants <span>✦</span></div>
+    <div class="marquee-item">Birthday Cakes <span>✦</span></div>
+    <div class="marquee-item">French Macarons <span>✦</span></div>
+    <div class="marquee-item">Cinnamon Rolls <span>✦</span></div>
+    <div class="marquee-item">Long-Fermented Sourdough <span>✦</span></div>
+    <div class="marquee-item">New York Cheesecake <span>✦</span></div>
+    <div class="marquee-item">Fudge Brownies <span>✦</span></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <p class="section-eyebrow">What we bake</p>
+      <h2 class="section-heading">Our <em>Menu</em></h2>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-pill active" data-cat="all">All Items</button>
+      <button class="filter-pill" data-cat="cakes">Cakes</button>
+      <button class="filter-pill" data-cat="pastries">Pastries</button>
+      <button class="filter-pill" data-cat="breads">Breads</button>
+      <button class="filter-pill" data-cat="sweets">Sweets</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section section" id="about">
+  <p class="section-eyebrow reveal">Our story</p>
+  <h2 class="section-heading reveal">Baked with <em>heart</em><br>since 2019</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Krave & Eat began as a mother-daughter dream in a Lahore home kitchen — a rebellion against mass-produced, preservative-laden baked goods. We believed Lahore deserved real croissants, honest sourdough, and cakes that tasted like someone made them with love.</p>
+      <p>Six years on, we still make everything by hand. No shortcuts. No artificial anything. Just the finest ingredients, time-honoured techniques, and an obsessive dedication to flavour.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🌾</div>
+          <div>
+            <p class="pillar-title">100% Natural Ingredients</p>
+            <p class="pillar-desc">No artificial flavours, colours, or preservatives. Ever.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⏰</div>
+          <div>
+            <p class="pillar-title">Time-Honoured Methods</p>
+            <p class="pillar-desc">Our sourdough ferments for 48 hours. Our croissants take 3 days to laminate. Some things can't be rushed.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🎂</div>
+          <div>
+            <p class="pillar-title">Custom Orders Welcome</p>
+            <p class="pillar-desc">Dream cake? We'll bring it to life. Flavour, size, design — all yours.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🚚</div>
+          <div>
+            <p class="pillar-title">Lahore-Wide Delivery</p>
+            <p class="pillar-desc">Fresh to your door, carefully packaged, always on time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-card-icon">🎂</div>
+        <div class="about-card-num">5,200+</div>
+        <div class="about-card-label">Cakes Baked</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">⭐</div>
+        <div class="about-card-num">4.9</div>
+        <div class="about-card-label">Average Rating</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🥐</div>
+        <div class="about-card-num">40+</div>
+        <div class="about-card-label">Menu Items</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🏠</div>
+        <div class="about-card-num">6 yrs</div>
+        <div class="about-card-label">Baking Since</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<div class="reviews-section" id="reviews">
+  <p class="section-eyebrow reveal">Word of mouth</p>
+  <h2 class="section-heading reveal">What Lahore <em>says</em></h2>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Lotus Biscoff cake was the most indulgent thing I've ever eaten. My family demolished it in under an hour. Already ordered another for Eid."</p>
+      <p class="review-author">Ayesha M.</p>
+      <p class="review-role">DHA, Lahore</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I've tried croissants in Paris and these genuinely hold their own. Impossibly flaky, perfectly buttery. I order a dozen every Sunday without fail."</p>
+      <p class="review-author">Hassan K.</p>
+      <p class="review-role">Gulberg, Lahore</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ordered a custom 3-tier wedding cake with 48 hours notice. They nailed every detail. Our guests couldn't stop talking about it. Absolute professionals."</p>
+      <p class="review-author">Sara & Ali</p>
+      <p class="review-role">Model Town, Lahore</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section section" id="contact">
+  <p class="section-eyebrow reveal">Get in touch</p>
+  <h2 class="section-heading reveal">Place a <em>custom</em><br>order</h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p>Have a special occasion? Dream cake in mind? Custom dietary requirements? We'd love to hear from you. Every custom order gets personal attention from our head baker.</p>
+      <div class="contact-details">
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-row-label">Location</p>
+            <p class="contact-row-val">Lahore, Pakistan<br><span style="font-size:12px;color:var(--muted)">Delivery available city-wide</span></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">💬</div>
+          <div>
+            <p class="contact-row-label">WhatsApp</p>
+            <p class="contact-row-val">+92 300 000 0000</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📸</div>
+          <div>
+            <p class="contact-row-label">Instagram</p>
+            <p class="contact-row-val">@kraveandeat</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <p class="contact-row-label">Hours</p>
+            <p class="contact-row-val">Tue–Sun · 9am – 7pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <form id="contactForm" onsubmit="submitContact(event)">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Ayesha Khan" id="cName" required>
+          </div>
+          <div class="form-field">
+            <label>WhatsApp Number</label>
+            <input type="tel" placeholder="+92 300 0000000" id="cPhone" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Occasion</label>
+          <select id="cOccasion">
+            <option value="">Select occasion...</option>
+            <option>Birthday</option><option>Wedding</option><option>Eid</option>
+            <option>Anniversary</option><option>Corporate Event</option><option>Baby Shower</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Tell us your dream order</label>
+          <textarea placeholder="Flavour, size, design ideas, dietary needs, delivery date..." id="cMsg"></textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;text-align:center;padding:16px;">Send Message via WhatsApp</button>
+        <div class="contact-success" id="contactSuccess">✓ Opening WhatsApp — we'll reply within 2 hours!</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">Krave <em>&</em> Eat</p>
+      <p class="footer-tagline">Handcrafted with love in Lahore since 2019. Every bite tells a story.</p>
+      <div class="footer-social">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="WhatsApp">💬</a>
+        <a href="#" title="TikTok">🎵</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Menu</p>
+      <div class="footer-links">
+        <a href="#menu">Cakes</a>
+        <a href="#menu">Pastries</a>
+        <a href="#menu">Breads</a>
+        <a href="#menu">Sweets</a>
+        <a href="#contact">Custom Orders</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <div class="footer-links">
+        <a href="#about">Our Story</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="openAdmin();return false">Admin</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <div class="footer-links">
+        <a href="#">Lahore, Pakistan</a>
+        <a href="#">+92 300 000 0000</a>
+        <a href="#">@kraveandeat</a>
+        <a href="#">Tue–Sun · 9am–7pm</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Krave & Eat. All rights reserved.</p>
+    <p class="footer-copy">Made with 🍰 in Lahore</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <div>
+      <h2>Your Basket</h2>
+      <p class="cart-head-sub" id="cartSubHead">0 items</p>
+    </div>
+    <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty-state">
+      <p>🛒</p>
+      <p>Your basket is empty.<br>Add something delicious!</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotalPrice">Rs. 0</span>
+    </div>
+    <button class="checkout-btn" onclick="placeOrder()">
+      🛍 Place Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel" id="adminPanel" style="position:relative">
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+
+    <!-- LOGIN -->
+    <div class="admin-login" id="adminLogin">
+      <div class="admin-login-icon">🔐</div>
+      <h2>Admin Access</h2>
+      <p>Sign in to manage Krave & Eat</p>
+      <div class="admin-login-form">
+        <input class="admin-input" type="text" id="aUser" placeholder="Username">
+        <input class="admin-input" type="password" id="aPass" placeholder="Password">
+        <button class="btn-gold" onclick="doAdminLogin()" style="width:100%;text-align:center">Sign In</button>
+        <p class="admin-err" id="adminErr">Incorrect credentials. Try: admin / krave2025</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;">Hint: admin / krave2025</p>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div class="admin-app" id="adminApp" style="display:none;width:100%;display:none">
+      <div class="admin-sidebar">
+        <div class="admin-logo">Krave <em>&</em> Eat</div>
+        <div class="admin-nav">
+          <button class="admin-nav-item active" onclick="adminPage('dashboard',this)"><span class="admin-nav-icon">📊</span> Dashboard</button>
+          <button class="admin-nav-item" onclick="adminPage('orders',this)"><span class="admin-nav-icon">📦</span> Orders</button>
+          <button class="admin-nav-item" onclick="adminPage('menumgr',this)"><span class="admin-nav-icon">🍰</span> Menu</button>
+          <button class="admin-nav-item" onclick="adminPage('analytics',this)"><span class="admin-nav-icon">📈</span> Analytics</button>
+        </div>
+        <div class="admin-logout">
+          <button class="admin-logout-btn" onclick="adminLogout()">Sign Out</button>
+        </div>
+      </div>
+      <div class="admin-main">
+        <!-- DASHBOARD -->
+        <div class="admin-page active" id="adm-dashboard">
+          <p class="admin-page-title">Dashboard</p>
+          <p class="admin-page-sub" id="adminClock"></p>
+          <div class="admin-stats-row">
+            <div class="admin-stat-card"><p class="admin-stat-label">Today's Orders</p><p class="admin-stat-val">24</p><p class="admin-stat-sub">↑ +6 vs yesterday</p></div>
+            <div class="admin-stat-card"><p class="admin-stat-label">Revenue</p><p class="admin-stat-val">58K</p><p class="admin-stat-sub">Rs. 58,400 today</p></div>
+            <div class="admin-stat-card"><p class="admin-stat-label">Pending</p><p class="admin-stat-val" style="color:#fbbf24">7</p><p class="admin-stat-sub">Needs action</p></div>
+            <div class="admin-stat-card"><p class="admin-stat-label">Avg Order</p><p class="admin-stat-val">2.4K</p><p class="admin-stat-sub">Rs. 2,433</p></div>
+          </div>
+          <p style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px;">Recent Orders</p>
+          <table class="orders-tbl" id="dashOrders"></table>
+        </div>
+        <!-- ORDERS -->
+        <div class="admin-page" id="adm-orders">
+          <p class="admin-page-title">All Orders</p>
+          <p class="admin-page-sub">Manage and track every customer order</p>
+          <table class="orders-tbl" id="allOrders"></table>
+        </div>
+        <!-- MENU MGR -->
+        <div class="admin-page" id="adm-menumgr">
+          <p class="admin-page-title">Menu Manager</p>
+          <p class="admin-page-sub">Toggle item availability in real time</p>
+          <div class="menu-mgr-grid" id="menuMgrGrid"></div>
+        </div>
+        <!-- ANALYTICS -->
+        <div class="admin-page" id="adm-analytics">
+          <p class="admin-page-title">Analytics</p>
+          <p class="admin-page-sub">Last 7 days performance</p>
+          <div style="background:var(--ink3);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px">
+            <p style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px">Daily Revenue (Rs. thousands)</p>
+            <div id="barChart" style="display:flex;align-items:flex-end;gap:8px;height:120px"></div>
+            <div id="barLabels" style="display:flex;gap:8px;margin-top:8px"></div>
+          </div>
+          <p style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">Top Selling Items</p>
+          <div id="topItems" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   KRAVE & EAT — JavaScript
+   ============================================================ */
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a,button,.menu-card,.filter-pill').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform += ' scale(2)'; ring.style.width = '60px'; ring.style.height = '60px'; ring.style.marginTop = '-12px'; ring.style.marginLeft = '-12px'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = cur.style.transform.replace(' scale(2)', ''); ring.style.width = '36px'; ring.style.height = '36px'; ring.style.marginTop = ''; ring.style.marginLeft = ''; });
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── MENU DATA ── */
+const MENU = [
+  {id:1, name:'Strawberry Dream', cat:'cakes', emoji:'🍓', price:2400, desc:'Vanilla sponge, fresh strawberry compote & whipped cream frosting. Our most loved cake.', badge:'Bestseller'},
+  {id:2, name:'Red Velvet', cat:'cakes', emoji:'🎂', price:2800, desc:'Classic red velvet with velvety cream cheese frosting. Rich, crimson, perfect.', badge:null},
+  {id:3, name:'Lotus Biscoff', cat:'cakes', emoji:'🍮', price:3200, desc:'Belgian Biscoff spread layered into a silky smooth, utterly addictive cake.', badge:'Fan Fav'},
+  {id:4, name:'Dark Chocolate Fudge', cat:'cakes', emoji:'🍫', price:2600, desc:'Three chocolate layers, ganache drip, dark chocolate shavings. For serious chocoholics.', badge:null},
+  {id:5, name:'Mango Tropical', cat:'cakes', emoji:'🥭', price:2600, desc:'Light mango mousse cake — tropical, refreshing, and dangerously easy to finish.', badge:'Seasonal'},
+  {id:6, name:'Black Forest', cat:'cakes', emoji:'🫐', price:2900, desc:'Dark chocolate, kirsch cherries & Chantilly cream. A timeless masterpiece.', badge:null},
+  {id:7, name:'Lemon Drizzle', cat:'cakes', emoji:'🍋', price:2200, desc:'Tangy lemon sponge with lemon curd filling and a sharp citrus glaze.', badge:null},
+  {id:8, name:'Butter Croissant', cat:'pastries', emoji:'🥐', price:280, desc:'72-hour laminated dough. Shatteringly crisp outside, cloud-soft inside. Our pride.', badge:'Daily Fresh'},
+  {id:9, name:'Almond Croissant', cat:'pastries', emoji:'🥐', price:360, desc:'Twice-baked with frangipane filling, toasted almonds & powdered sugar.', badge:null},
+  {id:10, name:'Cinnamon Roll', cat:'pastries', emoji:'🌀', price:450, desc:'Pillowy soft, cinnamon-swirled, finished with a generous cream cheese glaze.', badge:'Must Try'},
+  {id:11, name:'Pain au Chocolat', cat:'pastries', emoji:'🍫', price:380, desc:'Two premium dark chocolate batons wrapped in buttery, flaky croissant dough.', badge:null},
+  {id:12, name:'Fruit Danish', cat:'pastries', emoji:'🥧', price:420, desc:'Seasonal stone fruit atop crème pâtissière, finished with an apricot glaze.', badge:null},
+  {id:13, name:'Classic Sourdough', cat:'breads', emoji:'🍞', price:850, desc:'48-hour cold ferment. Wild yeast starter. Crackling crust. Open, chewy crumb.', badge:'48hr Ferment'},
+  {id:14, name:'Rosemary Focaccia', cat:'breads', emoji:'🫓', price:650, desc:'Dimpled, olive oil-drenched focaccia with rosemary, sea salt & cherry tomatoes.', badge:null},
+  {id:15, name:'Seeded Batard', cat:'breads', emoji:'🌾', price:780, desc:'Whole wheat batard loaded with sunflower, sesame & pumpkin seeds.', badge:null},
+{id:16, name:'Brioche Loaf', cat:'breads', emoji:'🧈', price:720, desc:'Soft buttery brioche loaf.', badge:null},
+  {id:17, name:'Macaron Box (6)', cat:'sweets', emoji:'🫙', price:980, desc:'Six hand-piped French macarons in seasonal flavours. Ribbon-tied, gift-ready.', badge:'Gift Ready'},
+  {id:18, name:'Fudge Brownie', cat:'sweets', emoji:'🍫', price:320, desc:'Dense, glossy, crackly-top brownie made with 70% Valrhona dark chocolate.', badge:null},
+  {id:19, name:'NY Cheesecake', cat:'sweets', emoji:'🍰', price:1800, desc:'Thick, ultra-creamy, New York-style. Graham cracker base. No shortcuts.', badge:null},
+  {id:20, name:'Tiramisu Jar', cat:'sweets', emoji:'☕', price:750, desc:'Espresso-soaked Savoiardi, Mascarpone cream & cocoa — in a beautiful jar.', badge:'New'},
+];
+
+let activeFilter = 'all';
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem('krave_cart')) || [];
+} catch (e) {
+  cart = [];
+  localStorage.removeItem('krave_cart');
+}
+
+if (!Array.isArray(cart)) cart = [];
+/* ── RENDER MENU ── */
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menuGrid');
+  const items = filter === 'all' ? MENU : MENU.filter(i => i.cat === filter);
+  grid.innerHTML = '';
+  items.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'menu-card';
+    card.style.animationDelay = `${idx * 0.05}s`;
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-emoji">${item.emoji}</div>
+        <div class="card-badge-wrap">
+          <span class="card-tag">${item.cat}</span>
+          ${item.badge ? `<span class="card-tag" style="border-color:rgba(201,151,58,0.5);color:var(--gold)">${item.badge}</span>` : ''}
+        </div>
+      </div>
+      <h3 class="card-name">${item.name}</h3>
+      <p class="card-desc">${item.desc}</p>
+      <div class="card-footer">
+        <p class="card-price">Rs. ${item.price.toLocaleString()}</p>
+        <button class="add-to-cart" id="atc-${item.id}" onclick="addToCart(${item.id})" title="Add to basket">+</button>
+      </div>
+      <div class="card-line"></div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll('.filter-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.cat;
+    renderMenu(activeFilter);
+  });
+});
+
+renderMenu();
+
+/* ── CART ── */
+function addToCart(id) {
+  id = Number(id); // FORCE number consistency
+
+  const item = MENU.find(i => i.id === id);
+  if (!item) return;
+
+  const ex = cart.find(c => c.id === id);
+
+  if (ex) {
+    ex.qty += 1;
+  } else {
+    cart.push({ ...item, id: Number(item.id), qty: 1 });
+  }
+
+  saveCart();
+  renderCart();
+  showToast(`<span class="toast-gold">${item.emoji} ${item.name}</span> added to basket`);
+
+  const btn = document.getElementById('atc-' + id);
+  if (btn) {
+    btn.classList.add('added');
+    btn.textContent = '✓';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.textContent = '+';
+    }, 1000);
+  }
+
+  bounceCartBtn();
+}
+function removeQty(id) {
+  id = Number(id);
+
+  const ex = cart.find(c => c.id === id);
+  if (!ex) return;
+
+  if (ex.qty > 1) {
+    ex.qty--;
+  } else {
+    cart = cart.filter(c => c.id !== id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+
+
+function saveCart() {
+  localStorage.setItem('krave_cart', JSON.stringify(cart));
+}
+
+function renderCart() {
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const count = document.getElementById('cartCount');
+  const total = document.getElementById('cartTotalPrice');
+  const sub = document.getElementById('cartSubHead');
+  const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+  const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  count.textContent = totalQty;
+  sub.textContent = `${totalQty} item${totalQty !== 1 ? 's' : ''}`;
+  total.textContent = `Rs. ${totalPrice.toLocaleString()}`;
+  foot.style.display = cart.length ? 'block' : 'none';
+  if (!Array.isArray(cart)) cart = [];
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty-state"><p>🛒</p><p>Your basket is empty.<br>Add something delicious!</p></div>`;
+    return;
+  }
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-unit">Rs. ${item.price.toLocaleString()} each</p>
+      </div>
+      <div class="cart-item-right">
+        <span class="cart-item-price">Rs. ${(item.price * item.qty).toLocaleString()}</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="removeQty(${item.id})">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="addToCart(${item.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  const open = document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+function placeOrder() {
+  if (!cart.length) return;
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const lines = cart.map(c => `• ${c.qty}× ${c.name} — Rs. ${(c.price * c.qty).toLocaleString()}`).join('\n');
+  const msg = encodeURIComponent(`🍰 *New Order — Krave & Eat Website*\n\n${lines}\n\n*Total: Rs. ${total.toLocaleString()}*\n\nPlease confirm my order!`);
+  window.open(`https://wa.me/923000000000?text=${msg}`, '_blank');
+  cart = []; saveCart(); renderCart(); toggleCart();
+  showToast('🎉 Order sent via WhatsApp!');
+}
+
+function bounceCartBtn() {
+  const btn = document.querySelector('.nav-cart');
+  btn.style.transform = 'scale(1.2)';
+  setTimeout(() => btn.style.transform = '', 250);
+}
+
+renderCart();
+
+/* ── CONTACT ── */
+function submitContact(e) {
+  e.preventDefault();
+  const name = document.getElementById('cName').value;
+  const phone = document.getElementById('cPhone').value;
+  const occ = document.getElementById('cOccasion').value;
+  const msg = document.getElementById('cMsg').value;
+  const wa = encodeURIComponent(`Hi! I'm *${name}* (${phone}).\n\n*Occasion:* ${occ || 'Not specified'}\n\n*Order details:* ${msg}`);
+  window.open(`https://wa.me/923000000000?text=${wa}`, '_blank');
+  document.getElementById('contactSuccess').style.display = 'block';
+  e.target.reset();
+  setTimeout(() => document.getElementById('contactSuccess').style.display = 'none', 5000);
+}
+
+
+/* ── TOAST ── */
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg; t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ── ADMIN ── */
+const ORDERS = [
+  {id:'KE-1091', customer:'Ayesha M.', items:'Lotus Biscoff × 1, Croissant × 3', total:4040, status:'pending', time:'11:42 AM'},
+  {id:'KE-1090', customer:'Sara K.', items:'Red Velvet × 1', total:2800, status:'confirmed', time:'11:15 AM'},
+  {id:'KE-1089', customer:'Zainab H.', items:'Macaron Box × 2, Tiramisu × 1', total:2710, status:'ready', time:'10:58 AM'},
+  {id:'KE-1088', customer:'Noor F.', items:'Strawberry Dream × 1', total:2400, status:'delivered', time:'10:30 AM'},
+  {id:'KE-1087', customer:'Hina J.', items:'Fudge Brownie × 4', total:1280, status:'confirmed', time:'09:50 AM'},
+  {id:'KE-1086', customer:'Sana R.', items:'Cinnamon Roll × 2', total:900, status:'delivered', time:'09:20 AM'},
+];
+const WEEKLY = [
+  {day:'Mon', rev:42}, {day:'Tue', rev:56}, {day:'Wed', rev:38},
+  {day:'Thu', rev:67}, {day:'Fri', rev:89}, {day:'Sat', rev:104}, {day:'Sun', rev:71},
+];
+const TOP = [
+  {emoji:'🥐', name:'Butter Croissant', sold:312},
+  {emoji:'🍫', name:'Fudge Brownie', sold:143},
+  {emoji:'🫙', name:'Macaron Box', sold:51},
+  {emoji:'🍮', name:'Lotus Biscoff Cake', sold:38},
+  {emoji:'🎂', name:'Red Velvet', sold:29},
+];
+let menuAvail = {};
+MENU.forEach(i => menuAvail[i.id] = true);
+
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmin() {
+  document.getElementById('adminOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function doAdminLogin() {
+  const u = document.getElementById('aUser').value;
+  const p = document.getElementById('aPass').value;
+  if (u === 'admin' && p === 'krave2025') {
+    document.getElementById('adminLogin').style.display = 'none';
+    const app = document.getElementById('adminApp');
+    app.style.display = 'flex';
+    initAdmin();
+  } else {
+    document.getElementById('adminErr').style.display = 'block';
+  }
+}
+document.getElementById('aPass')?.addEventListener('keydown', e => { if (e.key === 'Enter') doAdminLogin(); });
+function adminLogout() {
+  document.getElementById('adminApp').style.display = 'none';
+  document.getElementById('adminLogin').style.display = 'flex';
+  document.getElementById('aUser').value = '';
+  document.getElementById('aPass').value = '';
+}
+function adminPage(name, btn) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('adm-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function initAdmin() {
+  updateAdminClock(); setInterval(updateAdminClock, 1000);
+  buildOrdersTable(ORDERS.slice(0,4), 'dashOrders');
+  buildOrdersTable(ORDERS, 'allOrders');
+  buildMenuMgr();
+  buildBarChart();
+  buildTopItems();
+}
+function updateAdminClock() {
+  const el = document.getElementById('adminClock');
+  if (el) el.textContent = new Date().toLocaleString('en-PK', { weekday: 'long', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+function buildOrdersTable(rows, id) {
+  document.getElementById(id).innerHTML = `
+    <thead><tr>
+      <th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Time</th><th>Status</th>
+    </tr></thead>
+    <tbody>${rows.map(o => `<tr>
+      <td style="font-family:monospace;font-size:12px;color:var(--muted)">${o.id}</td>
+      <td style="font-weight:600">${o.customer}</td>
+      <td style="color:var(--muted);font-size:12px;max-width:160px">${o.items}</td>
+      <td>Rs. ${o.total.toLocaleString()}</td>
+      <td style="color:var(--muted)">${o.time}</td>
+      <td>
+        <select class="status-sel" onchange="updateOrderStatus('${o.id}',this.value)">
+          ${['pending','confirmed','ready','delivered'].map(s =>
+            `<option value="${s}" ${s===o.status?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`
+          ).join('')}
+        </select>
+      </td>
+    </tr>`).join('')}</tbody>`;
+}
+function updateOrderStatus(id, val) {
+  const o = ORDERS.find(o => o.id === id);
+  if (o) o.status = val;
+}
+function buildMenuMgr() {
+  document.getElementById('menuMgrGrid').innerHTML = MENU.slice(0, 12).map(item => `
+    <div class="mgr-card">
+      <span class="mgr-emoji">${item.emoji}</span>
+      <div class="mgr-info">
+        <p class="mgr-name">${item.name}</p>
+        <p class="mgr-price">Rs. ${item.price.toLocaleString()}</p>
+      </div>
+      <button class="toggle-sw ${menuAvail[item.id]?'':'off'}" id="sw-${item.id}" onclick="toggleItem(${item.id})"></button>
+    </div>
+  `).join('');
+}
+function toggleItem(id) {
+  menuAvail[id] = !menuAvail[id];
+  const sw = document.getElementById('sw-' + id);
+  sw.classList.toggle('off', !menuAvail[id]);
+}
+function buildBarChart() {
+  const max = Math.max(...WEEKLY.map(d => d.rev));
+  document.getElementById('barChart').innerHTML = WEEKLY.map(d =>
+    `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+      <span style="font-size:10px;color:var(--gold);font-weight:600">${d.rev}K</span>
+      <div style="width:100%;background:var(--gold);border-radius:4px 4px 0 0;height:${Math.round((d.rev/max)*100)}px;opacity:0.8;transition:height 0.5s"></div>
+    </div>`
+  ).join('');
+  document.getElementById('barLabels').innerHTML = WEEKLY.map(d =>
+    `<div style="flex:1;text-align:center;font-size:10px;color:var(--muted)">${d.day}</div>`
+  ).join('');
+}
+function buildTopItems() {
+  document.getElementById('topItems').innerHTML = TOP.map((item, i) => `
+    <div style="background:var(--ink3);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:12px">
+      <span style="font-family:var(--serif);font-size:20px;color:var(--gold);font-weight:600;width:20px">${i+1}</span>
+      <span style="font-size:22px">${item.emoji}</span>
+      <div style="flex:1">
+        <p style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</p>
+        <p style="font-size:11px;color:var(--muted)">${item.sold} sold this week</p>
+      </div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
